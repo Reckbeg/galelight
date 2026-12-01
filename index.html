@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070a0e" />
+    <link rel="icon" href="data:," />
+    <title>Galelight</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="Playable Three.js game canvas"></canvas>
+      <section id="hud" aria-live="polite" class="hidden">
+        <div class="hud-block">
+          <span class="hud-label">Ships saved</span>
+          <strong id="stat-saved">0</strong>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">Hulls lost</span>
+          <div id="hull-pips" aria-label="hulls lost"><i class="pip"></i><i class="pip"></i><i class="pip"></i></div>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">Storm wave</span>
+          <strong id="stat-wave">1</strong>
+        </div>
+        <div class="hud-block">
+          <span class="hud-label">Fury</span>
+          <div id="storm-bar"><div id="storm-fill"></div></div>
+        </div>
+      </section>
+      <div id="banner" class="hidden"></div>
+      <div id="stats" class="hidden"></div>
+      <section id="overlay-title" class="overlay">
+        <div class="overlay-card">
+          <p class="eyebrow">a storm-night vigil</p>
+          <h1>GALELIGHT</h1>
+          <p class="tagline">The storm is hungry tonight. The ships are not.</p>
+          <ul class="how">
+            <li><b>Move the mouse</b> to swing the beam across the water.</li>
+            <li><b>Ships in the light</b> correct course for the harbor channel.</li>
+            <li><b>Ships left in the dark</b> drift onto the reef. Lose three hulls and the night is over.</li>
+          </ul>
+          <button id="start-button" type="button">Man the Light</button>
+          <p class="footnote">headphones recommended · placeholder audio</p>
+        </div>
+      </section>
+      <section id="overlay-gameover" class="overlay hidden">
+        <div class="overlay-card">
+          <p class="eyebrow danger">the storm wins</p>
+          <h2>DAWN, TOO LATE</h2>
+          <p id="final-line">You brought 0 ships home.</p>
+          <button id="restart-button" type="button">Man the Light Again</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

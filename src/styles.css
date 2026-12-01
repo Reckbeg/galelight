@@ -1,0 +1,251 @@
+:root {
+  --ink: #e8e4d8;
+  --dim: #7f8b99;
+  --lamp: #ffd9a0;
+  --danger: #e46a5a;
+  --bg: #070a0e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(120% 95% at 50% 42%, transparent 52%, rgba(0, 0, 0, 0.58) 100%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+#hud {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  display: flex;
+  gap: 34px;
+  z-index: 6;
+  align-items: flex-start;
+}
+
+.hud-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.hud-block strong {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-shadow: 0 0 14px rgba(255, 217, 160, 0.25);
+}
+
+#hull-pips {
+  display: flex;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.pip {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: rgba(228, 106, 90, 0.85);
+  box-shadow: 0 0 8px rgba(228, 106, 90, 0.4);
+}
+
+.pip.lost {
+  background: rgba(120, 60, 55, 0.35);
+  box-shadow: none;
+}
+
+#storm-bar {
+  width: 110px;
+  height: 8px;
+  margin-top: 7px;
+  border: 1px solid rgba(127, 139, 153, 0.5);
+  padding: 1px;
+}
+
+#storm-fill {
+  height: 100%;
+  width: 10%;
+  background: linear-gradient(90deg, #4f7ea8, #9fc4e8);
+  transition: width 0.6s ease;
+}
+
+#banner {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 6;
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--lamp);
+  text-shadow: 0 0 18px rgba(255, 217, 160, 0.45);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+#banner.show {
+  opacity: 1;
+}
+
+#stats {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  z-index: 6;
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 6, 10, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.overlay-card {
+  max-width: 560px;
+  padding: 42px 48px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 217, 160, 0.35);
+  background: rgba(7, 10, 14, 0.55);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.eyebrow.danger {
+  color: var(--danger);
+}
+
+h1 {
+  margin: 14px 0 10px;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  color: var(--ink);
+  text-shadow: 0 0 30px rgba(255, 217, 160, 0.22);
+}
+
+h2 {
+  margin: 14px 0 10px;
+  font-size: 30px;
+  letter-spacing: 0.14em;
+}
+
+.tagline {
+  color: var(--dim);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.how {
+  list-style: none;
+  margin: 26px 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #b9c2cc;
+  text-align: left;
+}
+
+.how b {
+  color: var(--lamp);
+  font-weight: 600;
+}
+
+button {
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--lamp);
+  border: none;
+  padding: 14px 34px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 217, 160, 0.35);
+}
+
+.footnote {
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(127, 139, 153, 0.7);
+}
+
+#final-line {
+  margin: 6px 0 26px;
+  font-size: 15px;
+  color: #b9c2cc;
+}
